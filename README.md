@@ -6,7 +6,24 @@ Imagine hearing the same instrumental piece on two days. On one day, small chang
 
 The hypothesis is that live feedback adds a noticeable increase in self-reported calm. Replay could work just as well. A changing tempo could also feel intrusive, especially to someone who wants predictable sound. We want to know whether any difference repeats for the same listener on other days.
 
-**Status · Research notes, 25 December 2026.** No enrollment, human study or collection of study data. This is an open, nonclinical research question. There is no claim of diagnosis, treatment, healing or disease prevention.
+## Try the listening prototype
+
+1. Open [index.html](index.html) on GitHub, select **Download raw file**, then open the downloaded HTML in a current desktop browser. It runs offline without an installation or account.
+2. Start with low device volume. Pick a sound with the arrows, select **1 min**, optionally rate your calm, then press **Play**. Move **Energy** or use its arrow keys. Set **Sensitivity** to zero for steady music. Stop at any time.
+3. Choose **Replay** after a listen to hear its musical changes without live input. The original always comes first in this tool. Your optional before and after ratings describe your experience. They cannot tell you what caused it.
+
+The player synthesizes original instrumental music. **Manual** needs no hardware. **Demo** uses an artificial signal. **Camera** is optional and experimental. It attempts to estimate changes in pulse from color variation in a small region of the image. A poor signal returns the music to a steady pace. No microphone, face identification, uploads or analytics. Clear the session or close the tab to discard the musical pattern and ratings.
+
+[Listening guide, privacy and local camera setup](docs/listening-guide.md) · [Technical checks and limitations](docs/prototype-checks.md)
+
+**Status · 25 December 2026.** Open research and a solo prototype. No enrollment or human study. The player has been checked with synthetic inputs only. There is no claim of diagnosis, treatment, healing or disease prevention.
+
+## Printable reading
+
+- [Research brief · 10 pages, PDF](docs/reports/Human-Resonance-Research-Brief.pdf) reviews the evidence and the proposed comparison.
+- [Signal guide · 4 pages, PDF](docs/reports/Human-Resonance-Signal-Guide.pdf) compares sensing options and includes a listening checklist.
+
+The reports capture the research planning stage. The listening guide describes what the current prototype actually does.
 
 ## What would count as evidence?
 
@@ -23,7 +40,7 @@ The main comparison is the change in a listener's calm rating with **adaptive mu
 
 [Fight, flight and freezing](https://pubmed.ncbi.nlm.nih.gov/28242739/) can occur without a deliberate decision. In a [human threat experiment](https://pubmed.ncbi.nlm.nih.gov/26408036/), freezing came with a slower heart rate and increased skin conductance. A system that rewarded a lower pulse could mistake fear for calm. A wearable cannot tell us someone's history or read out their limbic state.
 
-The listener chooses the goal and can pause, turn off sensing or stop. A finding that simpler playback works as well, or that some listeners consistently feel worse, would be useful.
+The listener decides whether to use any feedback and can mute, turn off sensing or stop. A finding that simpler playback works as well, or that some listeners consistently feel worse, would be useful.
 
 ## Contributing
 

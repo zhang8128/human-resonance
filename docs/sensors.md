@@ -4,7 +4,7 @@
 
 **Choose the musical timescale first.** Nudging tempo over several phrases needs recent, reasonably steady estimates. Aligning a sound to an individual heartbeat needs event times and measured delays throughout the system. A value in a health history does not establish either capability.
 
-These are feasibility notes checked on 2026-12-25. No device or software version has been tested by this project. Products illustrate measurement options. No purchase or sensor is required for plain listening.
+These are feasibility notes checked on 2026-12-25. The [local prototype](listening-guide.md) has only been tested with synthetic signals. No physiological device has been validated by this project. Products illustrate measurement options. No purchase or sensor is required for plain listening.
 
 ## Options at a glance
 
@@ -47,7 +47,7 @@ Breathing rate and depth can change components of [heart-rate variability](https
 
 ## Checks before trusting any feedback
 
-These are proposed checks for later work, starting with artificial inputs. No benchmarks have been achieved.
+These are proposed checks for later work, starting with artificial inputs. The [technical checks](prototype-checks.md) cover simulated inputs only.
 
 1. **Time the whole path.** Specify hardware, firmware, operating system, recording mode, permissions, sample units, smoothing window and audio route. Distinguish event time, feature availability, delivery, decision and audible change. Estimate clock drift, median and 95th-percentile delay, jitter and longest gap. Compare the oldest information in the window with the intended musical timescale.
 2. **Challenge the input.** Simulate quiet periods, motion, poor contact, skipped and duplicated beats, stale packets, disconnection and recovery. Before evaluation define feature-specific limits on age, valid coverage and errors against an appropriate reference. If the delay exceeds the musical tolerance, choose slower changes or abandon that mapping.

@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Sensor options](sensors.md) · [Study concept](study-concept.md) · [Evidence register](evidence-register.md)
 
-A predictable beat might be reassuring to one person and irritating to another. A change that feels helpful today might feel distracting tomorrow. Those possibilities call for explicit choices and repeated observations. These are design goals for future evaluation. They are not a list of validated features.
+A predictable beat might be reassuring to one person and irritating to another. A change that feels helpful today might feel distracting tomorrow. Those possibilities call for explicit choices and repeated observations. These are design goals for future evaluation. See the [listening guide](listening-guide.md) for the current solo prototype, which uses manual input or an optional camera instead of watch integration.
 
 ## What a listener could choose
 
@@ -47,7 +47,7 @@ In [one human listening experiment](https://pubmed.ncbi.nlm.nih.gov/19569263/), 
 
 ## From a technical demonstration to evidence
 
-1. **Now** — review public evidence, challenge the comparison and improve the design.
+1. **Evidence review** — revisit sources, challenge the comparison and improve the design.
 2. **Technical demonstration** — use simulated signals and replayed synthetic trajectories before evaluating any device. Stress-test delays, gaps, feedback instability, restart, volume limits and accessible stop controls without personal data.
 3. **Voluntary safety and usability evaluation** — only after independent review, permission and consent. Evaluate comfort, accessibility, privacy and whether people can reliably stop. Pause for unexpected distress or control failures.
 4. **Exploratory evaluation** — consider the [counterbalanced study](study-concept.md) only if the earlier work justifies it. Start with the simplest usable sensor. Consider EEG only if a separate, matched comparison against the simpler option shows repeatable added value worth its burden.

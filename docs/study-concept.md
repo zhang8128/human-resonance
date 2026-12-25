@@ -4,7 +4,7 @@
 
 **Question.** Among adults who want to feel calmer, does the same piece produce a greater increase in self-reported calm when tempo follows their current pulse than when it follows a realistic, prerecorded tempo pattern?
 
-This is an exploratory design for discussion. No recruitment, study data collection, permissions or ethics approval are in place. A solo listening tool cannot implement this research design on its own. All numbers below are illustrative design choices, not tested settings or clinical thresholds.
+This is an exploratory design for discussion. No recruitment, study data collection, permissions or ethics approval are in place. The [solo prototype](listening-guide.md) uses a different mapping, an optional 0–10 scale and a fixed original-first order. It cannot run this study. All numbers below are illustrative design choices, not tested settings or clinical thresholds.
 
 ## Before any human work
 
@@ -63,4 +63,4 @@ Estimate the average within-listener difference with a 95% interval, weighting l
 
 Prefer on-device processing and transient raw signals. Collect only the agreed features, timings, ratings and safety information. Use coded records, keep consent and identity separately, restrict and encrypt access, and agree on retention, deletion, withdrawal and any limits after aggregation. No background collection, advertising, secondary profiling or sharing with third parties. A listener may refuse reuse.
 
-For replication, describe the comparison, musical constraints, timing rule, allocation, analysis, deviations, losses and aggregate results including nulls and harms. Suppress identifying small groups. Keep individual records, tempo schedules, traces, free text and audio out of GitHub. A decision to build or release anything is [separate](listener-control.md).
+For replication, describe the comparison, musical constraints, timing rule, allocation, analysis, deviations, losses and aggregate results including nulls and harms. Suppress identifying small groups. Keep individual records, tempo schedules, traces, free text and audio out of GitHub. A decision to pursue formal research or wider use is [separate](listener-control.md).

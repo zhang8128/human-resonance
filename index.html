@@ -1,0 +1,2200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Human Resonance · Listening room</title>
+    <style>
+      :root {
+        --paper: #f5f4ee;
+        --card: #fffefa;
+        --ink: #163934;
+        --soft: #566860;
+        --line: #d9dfd6;
+        --a: #136156;
+        --pale: #e8f2ea;
+        --red: #a83d2d;
+        --br: 24px;
+        --serif: Georgia, 'Times New Roman', serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      body {
+        margin: 0;
+        padding: 0 30px 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s,
+          color 0.2s;
+        border: 1px solid transparent;
+        background: none;
+        border-radius: 12px;
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 550;
+        touch-action: manipulation;
+        padding: 9px 15px;
+      }
+      button:hover:not(:disabled) {
+        background: #e4ebe2;
+      }
+      button:disabled {
+        opacity: 0.51;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #d46834;
+        outline-offset: 4px;
+      }
+      button svg,
+      .ico {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        flex: none;
+      }
+      button span,
+      svg {
+        pointer-events: none;
+      }
+      svg {
+        display: block;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      p {
+        line-height: 1.5;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      small,
+      .small {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        max-width: 1120px;
+        margin: auto;
+      }
+      header,
+      footer,
+      .row,
+      .spread,
+      .brand,
+      .nav,
+      .tag,
+      .inline {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .spread {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 102px;
+      }
+      .brand {
+        gap: 13px;
+      }
+      .brand svg {
+        color: var(--a);
+        width: 46px;
+        height: 46px;
+      }
+      .brand h1 {
+        font: normal 29px/1 var(--serif);
+        letter-spacing: -1.2px;
+      }
+      .nav {
+        gap: 20px;
+      }
+      .nav button {
+        border: 1px solid #cdd6cd;
+        border-radius: 30px;
+      }
+      .inline {
+        gap: 7px;
+      }
+      .nav .ico {
+        width: 15px;
+        height: 15px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.71fr) minmax(340px, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 3px 6px #33423204,
+          0 7px 28px #34473905;
+        border-radius: var(--br);
+        min-width: 0;
+      }
+      .deck {
+        overflow: hidden;
+      }
+      .scene {
+        position: relative;
+        isolation: isolate;
+        background: #164944;
+        color: white;
+        height: clamp(280px, 42vh, 406px);
+        overflow: hidden;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #landscape,
+      .shade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+      }
+      .shade {
+        z-index: -1;
+        background: linear-gradient(0deg, #052b32de, #062f324d 28%, transparent 49%, transparent 74%, #0c303329);
+      }
+      .tag {
+        font-size: 12px;
+        gap: 8px;
+        padding: 8px 13px;
+        min-height: 32px;
+        background: #0d342e70;
+        backdrop-filter: blur(14px);
+        border: 1px solid #ffffff3d;
+        border-radius: 30px;
+        letter-spacing: 0.25px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fffce0;
+      }
+      .running .dot {
+        background: #a6ffcd;
+        box-shadow: 0 0 9px #8cf5cb;
+      }
+      .glass {
+        border: 1px solid #ffffff70;
+        background: #10353235;
+        color: #fff;
+        min-width: 41px;
+        min-height: 41px;
+        border-radius: 30px;
+        padding: 8px;
+      }
+      .glass:hover:not(:disabled) {
+        background: #163834a6;
+      }
+      .glass:disabled {
+        opacity: 0.55;
+      }
+      .row {
+        gap: 9px;
+      }
+      #trackName {
+        font: normal clamp(40px, 4.5vw, 60px) / 1.04 var(--serif);
+        letter-spacing: -2px;
+        margin: 3px 0 6px;
+      }
+      .sceneBottom {
+        align-items: end;
+        padding: 0 5px 3px;
+      }
+      .sceneBottom p {
+        font-size: 14px;
+        color: #f3f4e8;
+        letter-spacing: 0.13px;
+      }
+      .kicker {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2.2px;
+        font-size: 10px;
+        line-height: 1.3;
+      }
+      #timeRail {
+        height: 4px;
+        background: #dae4dc;
+      }
+      .bar {
+        height: 100%;
+        width: 0;
+        background: #e39965;
+        transition: width 0.22s linear;
+      }
+      .transport {
+        display: flex;
+        align-items: center;
+        gap: 19px;
+        padding: 21px 25px;
+        min-height: 98px;
+      }
+      .primary {
+        color: white;
+        background: var(--a);
+        border-radius: 50px;
+        font-weight: 600;
+        padding: 12px 23px;
+        min-height: 48px;
+      }
+      .primary:hover:not(:disabled) {
+        background: #0b493e;
+      }
+      #play {
+        min-width: 120px;
+        min-height: 54px;
+        font-size: 17px;
+      }
+      .danger,
+      .running #play {
+        background: var(--red);
+        color: white;
+      }
+      .danger:hover:not(:disabled),
+      .running #play:hover:not(:disabled) {
+        background: #862918;
+      }
+      .primary svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .mono {
+        font-variant-numeric: tabular-nums;
+      }
+      .clock {
+        font-size: 14px;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .clock .total {
+        color: var(--soft);
+      }
+      .volume {
+        margin-left: auto;
+        gap: 5px;
+        max-width: 45%;
+        flex: 1;
+        justify-content: end;
+      }
+      .volume output {
+        text-align: right;
+        min-width: 38px;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      #mute {
+        padding: 6px;
+        min-width: 34px;
+      }
+      #mute svg {
+        width: 22px;
+        height: 22px;
+      }
+      #volume {
+        width: min(53%, 112px);
+        min-width: 45px;
+      }
+      input[type='range'] {
+        --pos: 50%;
+        margin: 0;
+        display: block;
+        width: 100%;
+        height: 32px;
+        cursor: pointer;
+        appearance: none;
+        background: transparent;
+        min-width: 0;
+        accent-color: var(--a);
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: 5px;
+        background: linear-gradient(to right, var(--a) var(--pos), #dee4dc var(--pos));
+        border-radius: 8px;
+      }
+      input[type='range']::-moz-range-track {
+        height: 5px;
+        background: linear-gradient(to right, var(--a) var(--pos), #dee4dc var(--pos));
+        border-radius: 8px;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        appearance: none;
+        height: 18px;
+        width: 18px;
+        border-radius: 50%;
+        margin-top: -6.5px;
+        background: var(--a);
+        border: 2px solid var(--card);
+        box-shadow:
+          0 0 0 1px var(--a),
+          0 2px 3px #0001;
+      }
+      input[type='range']::-moz-range-thumb {
+        height: 15px;
+        width: 15px;
+        border-radius: 50%;
+        background: var(--a);
+        border: 2px solid white;
+        box-shadow: 0 0 0 1px var(--a);
+      }
+      input:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .settings,
+      .checkin,
+      .history {
+        padding: 25px 27px;
+      }
+      .modes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 18px;
+      }
+      .modes button,
+      .length button,
+      .score button {
+        border: 1px solid var(--line);
+        font-weight: 500;
+        background: var(--card);
+      }
+      .modes button {
+        min-height: 49px;
+        justify-content: start;
+        padding: 10px 15px;
+        font-size: 15px;
+        gap: 11px;
+      }
+      .modes button[aria-pressed='true'],
+      .length button[aria-pressed='true'] {
+        color: #105747;
+        background: var(--pale);
+        border-color: #40806b;
+        font-weight: 600;
+      }
+      .modes button svg {
+        width: 20px;
+        height: 20px;
+      }
+      .hint {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--soft);
+        margin-top: 14px;
+      }
+      .value {
+        font-size: 14px;
+        color: var(--a);
+        font-weight: 550;
+        font-variant-numeric: tabular-nums;
+      }
+      label,
+      .label {
+        font-weight: 550;
+        font-size: 15px;
+      }
+      .rangebox {
+        margin-top: 22px;
+      }
+      .rangebox input {
+        margin-top: 6px;
+      }
+      .rangebox .small {
+        font-size: 12px;
+      }
+      .divider {
+        margin: 21px 0;
+        height: 1px;
+        background: var(--line);
+      }
+      .length {
+        display: flex;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .length button {
+        flex: 1;
+        padding-inline: 5px;
+      }
+      .tempo {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 10px;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+        color: #3e6259;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tempo svg {
+        width: 16px;
+      }
+      .cam {
+        border-radius: 15px;
+        padding: 13px;
+        background: #eef2eb;
+        margin-top: 15px;
+      }
+      .cam p {
+        font-size: 13px;
+      }
+      .cam button {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 20px;
+        min-height: 42px;
+      }
+      .notice {
+        font-size: 14px;
+        margin-top: 14px;
+        line-height: 1.5;
+        color: #873928;
+      }
+      .view {
+        position: relative;
+        width: 100%;
+        max-height: 165px;
+        aspect-ratio: 4/3;
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+        background: #102520;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+      #preview {
+        width: 100%;
+        height: 100%;
+        transform: scaleX(-1);
+        object-fit: fill;
+      }
+      .roi {
+        position: absolute;
+        left: 36%;
+        width: 28%;
+        height: 18%;
+        top: 34%;
+        border: 2px dashed #fff;
+        box-shadow: 0 0 0 100vw #09201b50;
+        border-radius: 4px;
+      }
+      #signal {
+        color: var(--a);
+        line-height: 1.4;
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 2px 0 4px;
+      }
+      .left {
+        display: grid;
+        gap: 20px;
+        min-width: 0;
+      }
+      .checkin h2,
+      .history h2 {
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+      .muted {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .checkin .hint {
+        margin-top: 6px;
+      }
+      .score {
+        display: flex;
+        gap: 6px;
+        margin: 16px 0 7px;
+      }
+      .score button {
+        padding: 7px 0;
+        flex: 1;
+        border-radius: 11px;
+        min-width: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .score button[aria-pressed='true'] {
+        color: white;
+        background: var(--a);
+        border-color: var(--a);
+      }
+      .textbutton {
+        font-size: 13px;
+        color: var(--a);
+        padding: 6px 10px;
+        min-height: 34px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .history {
+        margin-top: 20px;
+      }
+      .history p {
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      .summary {
+        padding-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .summary > div {
+        border-radius: 12px;
+        background: #f3f5ef;
+        padding: 15px;
+      }
+      .summary p {
+        font-variant-numeric: tabular-nums;
+      }
+      footer {
+        padding: 22px 2px;
+        line-height: 1.5;
+      }
+      footer button {
+        white-space: nowrap;
+      }
+      .floatStop {
+        position: fixed;
+        right: 16px;
+        top: 14px;
+        z-index: 5;
+        box-shadow: 0 4px 20px #0003;
+      }
+      dialog {
+        max-width: min(460px, 92vw);
+        border: none;
+        background: var(--card);
+        box-shadow: 0 20px 80px #132b2740;
+        border-radius: 24px;
+        color: var(--ink);
+        padding: 26px;
+        max-height: 88dvh;
+      }
+      dialog::backdrop {
+        background: #142f2a70;
+        backdrop-filter: blur(4px);
+      }
+      dialog p,
+      dialog li {
+        font-size: 15px;
+        line-height: 1.55;
+        margin: 12px 0;
+      }
+      dialog ol {
+        padding-left: 20px;
+      }
+      dialog .primary {
+        width: 100%;
+        margin-top: 8px;
+      }
+      @media (max-width: 940px) {
+        body {
+          padding-inline: 17px;
+        }
+        main {
+          gap: 16px;
+          grid-template-columns: minmax(0, 1.46fr) minmax(310px, 1fr);
+        }
+        .settings,
+        .checkin,
+        .history {
+          padding: 21px 19px;
+        }
+        .scene {
+          padding: 18px;
+        }
+        .transport {
+          gap: 10px;
+          padding-inline: 17px;
+        }
+        #play {
+          min-width: 98px;
+          padding-inline: 14px;
+        }
+        .modes button {
+          padding-inline: 10px;
+        }
+        .score {
+          gap: 4px;
+        }
+        .sceneBottom {
+          padding: 0;
+        }
+        .volume {
+          gap: 1px;
+        }
+        #volume {
+          max-width: 84px;
+        }
+        .clock {
+          font-size: 13px;
+        }
+        .nav {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          padding: 0 14px 18px;
+        }
+        .shell {
+          max-width: 570px;
+        }
+        header {
+          height: 74px;
+        }
+        .brand {
+          gap: 8px;
+        }
+        .brand svg {
+          height: 35px;
+          width: 35px;
+        }
+        .brand h1 {
+          font-size: 23px;
+          letter-spacing: -1px;
+        }
+        .nav .inline {
+          display: none;
+        }
+        .nav button {
+          min-height: 38px;
+          padding: 6px 10px;
+          font-size: 13px;
+          gap: 6px;
+        }
+        main {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        main > .left {
+          display: contents;
+        }
+        .deck,
+        .settings,
+        .checkin {
+          width: 100%;
+        }
+        .checkin {
+          order: 3;
+        }
+        .scene {
+          height: clamp(212px, 57vw, 282px);
+          padding: 16px;
+        }
+        .sceneBottom p {
+          font-size: 12px;
+        }
+        .sceneBottom .row {
+          gap: 6px;
+        }
+        .sceneBottom .glass {
+          min-height: 38px;
+          min-width: 38px;
+        }
+        #trackName {
+          font-size: 38px;
+          letter-spacing: -1.5px;
+        }
+        .kicker {
+          font-size: 9px;
+        }
+        :root {
+          --br: 19px;
+        }
+        .transport {
+          min-height: 76px;
+          padding: 14px;
+          gap: 10px;
+        }
+        .clock {
+          font-size: 12px;
+        }
+        .clock .total {
+          display: block;
+          margin-top: 3px;
+        }
+        .slash {
+          display: none;
+        }
+        #play {
+          min-height: 46px;
+          font-size: 16px;
+          min-width: 96px;
+        }
+        .volume {
+          max-width: none;
+          gap: 3px;
+        }
+        .volume output {
+          min-width: 32px;
+          font-size: 12px;
+        }
+        #volume {
+          width: 100%;
+          max-width: 110px;
+        }
+        .settings,
+        .checkin,
+        .history {
+          padding: 18px 16px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        .modes {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+          margin-top: 14px;
+        }
+        .modes button {
+          flex-direction: column;
+          justify-content: center;
+          gap: 5px;
+          padding: 9px 2px;
+          font-size: 13px;
+        }
+        .rangebox {
+          margin-top: 15px;
+        }
+        .divider {
+          margin: 17px 0;
+        }
+        .hint {
+          font-size: 13px;
+          margin-top: 12px;
+        }
+        .score {
+          gap: 3px;
+        }
+        .score button {
+          font-size: 13px;
+          border-radius: 8px;
+          min-height: 39px;
+        }
+        .checkin .small {
+          font-size: 12px;
+        }
+        footer {
+          align-items: start;
+          font-size: 12px;
+        }
+        footer .textbutton {
+          min-height: 28px;
+          padding: 0 2px;
+        }
+        .summary {
+          grid-template-columns: 1fr;
+        }
+        .summary > div {
+          padding: 11px;
+        }
+        .history {
+          margin-top: 14px;
+        }
+      }
+      @media (max-width: 380px) {
+        body {
+          padding-inline: 9px;
+        }
+        .brand h1 {
+          font-size: 21px;
+        }
+        .nav button svg {
+          display: none;
+        }
+        .scene {
+          padding: 13px;
+        }
+        .transport {
+          gap: 7px;
+          padding: 12px 10px;
+        }
+        #play {
+          min-width: 84px;
+          font-size: 15px;
+        }
+        .modes button {
+          font-size: 12px;
+        }
+        .checkin {
+          padding-inline: 11px;
+        }
+        .score {
+          gap: 2px;
+        }
+        .volume {
+          gap: 1px;
+        }
+        .sceneBottom p {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 370px) {
+        #help {
+          font-size: 0;
+          gap: 0;
+          width: 38px;
+          height: 38px;
+          padding: 6px;
+        }
+        #help svg {
+          display: block;
+          width: 19px;
+          height: 19px;
+        }
+        .brand h1 {
+          white-space: nowrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <svg
+            viewBox="0 0 48 48"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2.7"
+          >
+            <circle cx="24" cy="24" r="23" fill="currentColor" stroke="none" />
+            <path stroke="#fff9e7" d="M8 24v1M13.3 19v11M18.6 14v20M24 19v10M29.4 11v26M34.7 18v12M40 23v2" />
+          </svg>
+          <h1>Human Resonance</h1>
+        </div>
+        <div class="nav">
+          <span class="inline small"><i data-icon="lock"></i> Local only</span>
+          <button id="help" aria-label="How to listen"><i data-icon="info"></i>How to listen</button>
+        </div>
+      </header>
+      <noscript>Enable JavaScript for this offline instrument. No sound or camera starts automatically.</noscript>
+      <main>
+        <div class="left">
+          <section class="card deck" aria-label="Music player">
+            <div class="scene">
+              <canvas id="landscape" aria-hidden="true"></canvas>
+              <div class="shade"></div>
+              <div class="spread">
+                <span class="tag"
+                  ><span class="dot"></span><span id="state" role="status">Ready to play</span></span
+                >
+                <button
+                  id="motion"
+                  class="glass"
+                  aria-label="Turn off landscape motion"
+                  title="Turn off landscape motion"
+                >
+                  <i data-icon="wave"></i>
+                </button>
+              </div>
+              <div class="spread sceneBottom">
+                <div aria-live="polite">
+                  <div id="number" class="kicker">Sound 01 / 03</div>
+                  <h2 id="trackName">Stillwater</h2>
+                  <p id="description">Felt keys and warm strings</p>
+                </div>
+                <div class="row">
+                  <button class="glass" aria-label="Previous sound" id="earlier" title="Previous sound">
+                    <i data-icon="left"></i></button
+                  ><button class="glass" id="later" aria-label="Next sound" title="Next sound">
+                    <i data-icon="right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="timeRail"><div class="bar" id="elapsedBar"></div></div>
+            <div class="transport">
+              <button class="primary" id="play"><i data-icon="play"></i><span>Play</span></button>
+              <div class="clock mono">
+                <span id="elapsed">0:00</span
+                ><span class="total"><span class="slash"> / </span><span id="duration">3:00</span></span>
+              </div>
+              <div class="row volume">
+                <button id="mute" aria-label="Mute" title="Mute"><i data-icon="volume"></i></button>
+                <input type="range" aria-label="Volume" id="volume" value="24" min="0" max="100" />
+                <output for="volume" class="mono" id="loud">24%</output>
+              </div>
+            </div>
+          </section>
+          <section id="ratings" class="card checkin" aria-labelledby="when">
+            <div class="spread">
+              <h2 id="when">Before listening</h2>
+              <span class="small" id="optional">Optional</span>
+            </div>
+            <p id="question" class="hint">How calm do you feel right now?</p>
+            <div id="scale">
+              <div class="score" id="scores" role="group" aria-label="Current calm rating out of 10"></div>
+              <div class="spread small"><span>Not calm</span><span>Very calm</span></div>
+            </div>
+            <div class="spread" id="afterTools" hidden>
+              <span class="small" id="saved" role="status"></span
+              ><button class="textbutton" id="finish">Skip rating</button>
+            </div>
+          </section>
+        </div>
+        <section class="card settings" aria-labelledby="inputTitle">
+          <div class="spread">
+            <h2 id="inputTitle">Music input</h2>
+            <span class="tempo" title="Tempo of the music"
+              ><i data-icon="note"></i><span id="pace">64 BPM</span></span
+            >
+          </div>
+          <div class="modes" role="group" aria-label="Music input">
+            <button data-mode="manual" aria-pressed="true"><i data-icon="sliders"></i>Manual</button>
+            <button data-mode="camera" aria-pressed="false"><i data-icon="camera"></i>Camera</button>
+            <button data-mode="demo" aria-pressed="false"><i data-icon="pulse"></i>Demo</button>
+            <button data-mode="replay" aria-pressed="false"><i data-icon="replay"></i>Replay</button>
+          </div>
+          <p class="hint" id="explain">Move the energy slider to shape the music. No sensor needed.</p>
+          <div id="camPanel" class="cam" hidden>
+            <div class="view" id="view" hidden>
+              <video muted playsinline id="preview" aria-label="Camera alignment preview"></video>
+              <div class="roi"></div>
+            </div>
+            <span id="signal" role="status">Camera off</span>
+            <p id="camHelp">
+              Opt in to estimate a pulse trend from forehead color. No face recognition, recording or upload.
+            </p>
+            <button id="connect" class="primary">Enable camera</button>
+          </div>
+          <div class="rangebox" id="energyBox">
+            <div class="spread">
+              <label for="energy">Energy</label><output class="value" id="level" for="energy">50%</output>
+            </div>
+            <input type="range" id="energy" min="0" max="100" value="50" />
+            <div class="spread small"><span>Gentle</span><span>Lively</span></div>
+          </div>
+          <div class="rangebox" id="responseBox">
+            <div class="spread">
+              <label for="response">Sensitivity</label
+              ><output class="value" id="amount" for="response">45%</output>
+            </div>
+            <input type="range" id="response" min="0" max="100" value="45" />
+            <div class="spread small"><span>Steady</span><span>More responsive</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="spread">
+            <span class="label">Listening time</span><span id="timeDetail" class="small"></span>
+          </div>
+          <div class="length" role="group" aria-label="Listening time">
+            <button data-sec="60" aria-pressed="false">1 min</button>
+            <button data-sec="180" aria-pressed="true">3 min</button>
+            <button data-sec="300" aria-pressed="false">5 min</button>
+          </div>
+          <p class="notice" role="alert" id="notice" hidden></p>
+        </section>
+      </main>
+      <section id="history" hidden class="card history" aria-labelledby="compareTitle">
+        <div class="spread">
+          <h2 id="compareTitle">Listening comparison</h2>
+          <button id="again" class="textbutton">Set up replay</button>
+        </div>
+        <div class="summary">
+          <div>
+            <h3 id="source">Original</h3>
+            <p id="firstScore"></p>
+          </div>
+          <div>
+            <h3>Matched replay</h3>
+            <p id="secondScore"></p>
+          </div>
+        </div>
+        <p id="difference"></p>
+        <p class="small" id="limits"></p>
+      </section>
+      <footer class="small">
+        <span>Private listening prototype · No uploads or saved files</span
+        ><button class="textbutton" id="clear">Clear session</button>
+      </footer>
+    </div>
+    <button class="primary danger floatStop" hidden id="quickStop">Stop</button>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button id="guideStop" class="danger" hidden>Stop</button>
+      <div class="spread">
+        <h2 id="guideTitle">How to listen</h2>
+        <button id="close" aria-label="Close instructions"><i data-icon="close"></i></button>
+      </div>
+      <ol>
+        <li>
+          Start with low device volume. Use the arrows to choose a sound. Pick a time and, if you like, rate your
+          calm before pressing Play.
+        </li>
+        <li>
+          <b>Manual</b> lets you drag Energy or use its arrow keys. Higher energy makes the piece faster and
+          brighter. Sensitivity sets the size of the changes. Set it to zero for a steady tempo. BPM shows the
+          musical tempo, not your pulse.
+        </li>
+        <li>
+          <b>Camera</b> is optional. Enable it only in private and keep your forehead in the box. A clear pulse
+          trend can steer the music after calibration. A weak signal returns it to its starting pace.
+          <b>Demo</b> uses an artificial wave.
+        </li>
+        <li>
+          Stop whenever you wish, or press Escape. Rate again if you like. <b>Replay</b> follows the last session’s
+          changes without sensing. The order and your expectations can affect your ratings.
+        </li>
+      </ol>
+      <p>
+        The player sends nothing over the network. Musical changes and ratings stay in tab memory until cleared,
+        replaced or closed. No medical interpretation. Stop if uncomfortable.
+      </p>
+      <button id="got" class="primary">Got it</button>
+    </dialog>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const all = (selector) => Array.from(document.querySelectorAll(selector));
+      const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
+      const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      const paths = {
+        lock: 'M5 10h14v11H5z M8 10V7a4 4 0 018 0v3 M12 15v2',
+        info: 'M21 12a9 9 0 11-18 0 9 9 0 0118 0 M12 11v5 M12 7.5v.5',
+        left: 'M15 5l-7 7 7 7',
+        right: 'M9 5l7 7-7 7',
+        wave: 'M2 8q2.5-4 5 0t5 0 5 0 5 0 M2 15q2.5-4 5 0t5 0 5 0 5 0',
+        still: 'M3 9h18 M3 15h18',
+        play: 'M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z',
+        stop: 'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z',
+        volume: 'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14',
+        muted: 'M3 9h4l5-5v16l-5-5H3z M16 9l6 6 M16 15l6-6',
+        sliders: 'M3 7h4m4 0h10M3 17h10m4 0h4 M11 7a2 2 0 11-4 0 2 2 0 014 0 M17 17a2 2 0 11-4 0 2 2 0 014 0',
+        pulse: 'M2 12h5l3-9 4 18 3-9h5',
+        camera: 'M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2 M16 13a4 4 0 11-8 0 4 4 0 018 0',
+        replay: 'M3 4v6h6 M3.5 10a9 9 0 119 11 9 9 0 01-8.3-5.5',
+        note: 'M10 17V6l10-2v11 M10 17a3.5 2.8 0 11-7 0 3.5 2.8 0 017 0 M20 15a3.5 2.8 0 11-7 0 3.5 2.8 0 017 0',
+        close: 'M5 5l14 14 M19 5L5 19',
+      };
+      function icon(key) {
+        return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="' + paths[key] + '"/></svg>';
+      }
+      all('[data-icon]').forEach((e) => {
+        e.outerHTML = icon(e.dataset.icon);
+      });
+      const colors = [
+        [
+          'Stillwater',
+          'Felt keys and warm strings',
+          '#1c6568',
+          '#89b5a5',
+          '#ffd3a0',
+          '#f6b071',
+          '#285c57',
+          '#083137',
+        ],
+        [
+          'Daybreak',
+          'Wooden chimes and soft reeds',
+          '#675578',
+          '#eba384',
+          '#ffdb99',
+          '#ffbd5f',
+          '#975b52',
+          '#362944',
+        ],
+        [
+          'Moonrise',
+          'Glass bells and low clouds',
+          '#162d59',
+          '#7187ae',
+          '#d2c4d9',
+          '#fff3dc',
+          '#445988',
+          '#101f43',
+        ],
+      ];
+      let sound = 0,
+        mode = 'manual',
+        seconds = 180,
+        job = null,
+        take = null,
+        repeat = null,
+        before = null,
+        pending = null;
+      let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const names = { manual: 'Manual', demo: 'Synthetic demo', camera: 'Camera', replay: 'Replay' };
+      function rand(seed) {
+        return () => {
+          seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+      }
+
+      // A generated landscape. Only the water moves, and motion is optional.
+      const land = $('landscape'),
+        sky = document.createElement('canvas');
+      let W = 0,
+        H = 0,
+        waterPhase = 0;
+      function drawSky() {
+        const dpr = Math.min(devicePixelRatio || 1, 2),
+          w = land.clientWidth,
+          h = land.clientHeight;
+        if (!w || !h) return;
+        W = w;
+        H = h;
+        land.width = sky.width = w * dpr;
+        land.height = sky.height = h * dpr;
+        const c = sky.getContext('2d'),
+          r = rand(324),
+          P = colors[sound],
+          x = w * 0.627,
+          y = h * 0.39,
+          R = Math.min(w * 0.078, h * 0.157);
+        c.scale(dpr, dpr);
+        const g = c.createLinearGradient(0, -0.06 * h, 0, h * 0.63);
+        g.addColorStop(0, P[2]);
+        g.addColorStop(0.61, P[3]);
+        g.addColorStop(1, P[4]);
+        c.fillStyle = g;
+        c.fillRect(0, 0, w, h);
+        const glow = c.createRadialGradient(x, y, R * 0.35, x, y, h * 0.74);
+        glow.addColorStop(0, P[4] + 'e0');
+        glow.addColorStop(0.47, P[4] + '48');
+        glow.addColorStop(1, P[4] + '00');
+        c.fillStyle = glow;
+        c.fillRect(0, 0, w, h);
+        for (let i = 0; i < 240; i++) {
+          c.fillStyle = 'rgba(255,255,231,' + (0.12 + r() * 0.64) + ')';
+          c.beginPath();
+          c.arc(r() * w, r() * h * 0.55, 0.15 + r() * 0.86, 0, Math.PI * 2);
+          c.fill();
+        }
+        const sun = c.createLinearGradient(0, y - R, 0, y + R);
+        sun.addColorStop(0, '#fffbe0');
+        sun.addColorStop(0.48, '#fff1be');
+        sun.addColorStop(1, P[5]);
+        c.fillStyle = sun;
+        c.beginPath();
+        c.arc(x, y, R, 0, Math.PI * 2);
+        c.fill();
+        for (let i = 0; i < 7; i++) {
+          c.beginPath();
+          c.arc(x, y, R * (1.18 + i * 0.215 + i * i * 0.037), 0, Math.PI * 2);
+          c.strokeStyle = 'rgba(255,246,204,' + (0.52 - 0.05 * i) + ')';
+          c.lineWidth = 0.65;
+          c.stroke();
+        }
+        // Layered ridgelines with a valley at the light source.
+        const hzn = h * 0.613;
+        for (let j = 0; j < 7; j++) {
+          c.beginPath();
+          c.moveTo(0, hzn);
+          for (let u = 0; u <= w + 2; u += 1) {
+            const a = u / w,
+              dx = Math.abs(a - 0.631);
+            const edge = Math.min(1, dx * 2.5),
+              t = j * 34.11;
+            const ripples =
+              0.071 * Math.sin(11 * a + t) +
+              0.052 * Math.sin(21 * a - t * 1.6) +
+              0.019 * Math.sin(57 * a + t) +
+              0.008 * Math.sin(113 * a + t * 1.8) +
+              0.003 * Math.sin(329 * a + t);
+            const z = 0.5 + j * 0.021 - (0.31 - j * 0.012) * edge + ripples * (edge + 0.23) + j * 0.016;
+            c.lineTo(u, Math.min(hzn, h * z));
+          }
+          c.lineTo(w, hzn);
+          c.closePath();
+          c.fillStyle = j < 4 ? P[6] : P[7];
+          c.globalAlpha = 0.19 + 0.092 * j;
+          c.fill();
+          c.strokeStyle = P[4];
+          c.lineWidth = 0.6;
+          c.globalAlpha = 0.24;
+          c.stroke();
+        }
+        c.globalAlpha = 1;
+        const lake = c.createLinearGradient(0, hzn, 0, h);
+        lake.addColorStop(0, P[6]);
+        lake.addColorStop(0.95, P[7]);
+        c.fillStyle = lake;
+        c.fillRect(0, hzn - 1, w, h);
+        const ref = c.createRadialGradient(x, hzn, 1, x, hzn, w * 0.39);
+        ref.addColorStop(0, P[4] + 'd9');
+        ref.addColorStop(0.59, P[3] + '48');
+        ref.addColorStop(1, P[6] + '00');
+        c.fillStyle = ref;
+        c.fillRect(0, hzn - 1, w, h);
+        for (let i = 0; i < 5000; i++) {
+          const a = r() * w,
+            b = r() * h;
+          c.fillStyle = r() < 0.5 ? '#ffffef10' : '#0014280b';
+          c.fillRect(a, b, r() * 1.8 + 0.4, r() * 1.3 + 0.18);
+        }
+        drawWater();
+      }
+      function drawWater() {
+        if (!W) return;
+        const c = land.getContext('2d'),
+          h = H,
+          w = W,
+          r = rand(942),
+          P = colors[sound],
+          v = waterPhase;
+        c.drawImage(sky, 0, 0);
+        c.save();
+        c.scale(land.width / w, land.height / h);
+        for (let i = 0; i < 520; i++) {
+          const f = r() ** 1.9,
+            y = h * (0.615 + f * 0.38),
+            x = w * (0.627 + (r() - 0.5) * (0.17 + f * 0.64) * r());
+          const l = (r() * 0.047 + 0.001) * w;
+          c.fillStyle = 'rgba(255,232,171,' + Math.max(0, (0.55 - f * 0.53) * r() + 0.2 * Math.sin(i + v)) + ')';
+          c.fillRect(x + Math.sin(v * 1.2 + i) * w * 0.007, y, l, 0.27 + r() * 0.98);
+        }
+        for (let j = 0; j < 53; j++) {
+          const q = j / 52;
+          c.beginPath();
+          for (let u = 0; u <= w + 4; u += 4) {
+            const a = u / w;
+            const b =
+              0.618 +
+              0.4 * q ** 1.25 +
+              (0.002 + 0.031 * q) * Math.sin(a * 10 + q * 5 + v * 0.32) +
+              (0.0013 + 0.014 * q) * Math.cos(a * 24 - q * 7 - v * 0.21);
+            c.lineTo(u, b * h);
+          }
+          c.lineWidth = 0.55;
+          c.strokeStyle = q > 0.55 ? P[3] + '44' : P[4] + '55';
+          c.stroke();
+        }
+        c.restore();
+      }
+      new ResizeObserver(drawSky).observe(land);
+      function motionButton() {
+        const m = $('motion');
+        m.innerHTML = icon(moving ? 'wave' : 'still');
+        m.title = moving ? 'Turn off landscape motion' : 'Turn on landscape motion';
+        m.setAttribute('aria-label', m.title);
+        m.setAttribute('aria-pressed', String(moving));
+      }
+      $('motion').onclick = () => {
+        moving = !moving;
+        motionButton();
+      };
+      motionButton();
+
+      // Original score. A fixed seed and a musical clock let replay rebuild each note.
+      const voicings = [
+        [38, 45, 53, 60, 64, 69, 72],
+        [34, 41, 53, 57, 62, 65, 72],
+        [41, 48, 55, 60, 64, 69, 74],
+        [36, 43, 52, 57, 62, 67, 72],
+        [31, 38, 53, 58, 62, 69, 74],
+        [34, 41, 53, 60, 65, 69, 74],
+        [33, 40, 55, 60, 64, 69, 72],
+        [36, 43, 53, 57, 62, 67, 74],
+      ];
+      function makeInstrument(ctx, preset, start, volume) {
+        const master = ctx.createGain(),
+          bus = ctx.createGain(),
+          tone = ctx.createBiquadFilter();
+        const space = ctx.createConvolver(),
+          wet = ctx.createGain(),
+          limiter = ctx.createDynamicsCompressor();
+        const noise = rand(3457 + preset),
+          rng = rand(702 + preset),
+          pitch = [0, 5, -2][preset];
+        tone.type = 'lowpass';
+        tone.Q.value = 0.18;
+        tone.frequency.value = 1240;
+        const tail = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 2.35), ctx.sampleRate);
+        for (let j = 0; j < 2; j++) {
+          const a = tail.getChannelData(j);
+          for (let k = 0; k < a.length; k++)
+            a[k] = (noise() * 2 - 1) * (1 - k / a.length) ** 3 * Math.min(1, k / 530);
+        }
+        space.buffer = tail;
+        wet.gain.value = [0.26, 0.22, 0.38][preset];
+        bus.connect(tone);
+        tone.connect(limiter);
+        tone.connect(space);
+        space.connect(wet);
+        wet.connect(limiter);
+        limiter.threshold.value = -17;
+        limiter.knee.value = 14;
+        limiter.ratio.value = 5;
+        limiter.attack.value = 0.007;
+        limiter.release.value = 0.35;
+        const fade = ctx.createGain();
+        limiter.connect(master);
+        master.connect(fade);
+        fade.connect(ctx.destination);
+        master.gain.value = 0;
+        master.gain.setTargetAtTime(volume * 0.53, start, 0.08);
+        const harmonicSets = [
+          [0, 1, 0.22, 0.1, 0.055, 0.02, 0.014],
+          [0, 1, 0.17, 0.25, 0.04, 0.08, 0.018],
+          [0, 1, 0.09, 0.038, 0.16, 0.016, 0.055],
+        ];
+        const timbre = ctx.createPeriodicWave(
+          new Float32Array(harmonicSets[preset].length),
+          new Float32Array(harmonicSets[preset]),
+        );
+        function note(midi, t, dur, peak, pan, pad = false) {
+          const osc = ctx.createOscillator(),
+            env = ctx.createGain(),
+            stereo = ctx.createStereoPanner();
+          const attack = pad ? Math.min(1.3, dur * 0.22) : [0.033, 0.018, 0.09][preset];
+          osc.frequency.value = 440 * 2 ** ((midi + pitch - 69) / 12);
+          if (pad) osc.type = 'sine';
+          else osc.setPeriodicWave(timbre);
+          env.gain.setValueAtTime(0, t);
+          env.gain.linearRampToValueAtTime(peak, t + attack);
+          env.gain.exponentialRampToValueAtTime(pad ? peak * 0.62 : peak * 0.23, t + dur * (pad ? 0.59 : 0.26));
+          env.gain.exponentialRampToValueAtTime(0.00007, t + dur);
+          env.gain.linearRampToValueAtTime(0, t + dur + 0.025);
+          stereo.pan.value = pan;
+          osc.connect(env);
+          env.connect(stereo);
+          stereo.connect(bus);
+          osc.start(t);
+          osc.stop(t + dur + 0.035);
+          osc.onended = () => {
+            osc.disconnect();
+            env.disconnect();
+            stereo.disconnect();
+          };
+        }
+        let tick = 0,
+          next = start;
+        function step(at, until, v) {
+          // Each step carries one control value, independent of screen refresh rate.
+          tone.frequency.exponentialRampToValueAtTime(1320 * 2 ** (1.63 * v), until);
+          const beat = 60 / (64 + 12 * v);
+          while (next < until - 1e-7) {
+            const bar = Math.floor(tick / 8),
+              q = tick % 8,
+              chord = voicings[bar % 8];
+            if (q === 0) {
+              note(chord[0], next, beat * 5.1, 0.123, -0.06, true);
+              note(chord[1], next + 0.07, beat * 4.7, 0.068, 0.16, true);
+              note(chord[2], next + 0.12, beat * 5.4, 0.048, -0.37, true);
+              note(chord[3], next + 0.17, beat * 4.75, 0.04, 0.34, true);
+            }
+            const chance = rng(),
+              choice = rng(),
+              pan = rng() * 0.66 - 0.33;
+            if (q === 0 || q === 3 || q === 6 || ((q === 2 || q === 5 || q === 7) && chance < 0.36 + 0.33 * v)) {
+              const degree = q === 0 ? 3 + (bar % 3 === 2 ? 1 : 0) : 2 + Math.floor(choice * 5);
+              note(
+                chord[degree],
+                next,
+                beat * (preset === 1 ? 2.7 : 3.7),
+                (q === 0 ? 0.151 : 0.114) * (0.9 + rng() * 0.2),
+                pan,
+              );
+              if (q === 3 && bar % 2 === 0) note(chord[4] + 12, next + 0.03, beat * 3, 0.033, -pan);
+            }
+            if (q === 4) note(chord[1] + 12, next, beat * 2.3, 0.076, -0.31);
+            next += beat * 0.5;
+            tick++;
+          }
+        }
+        return { master, step, fade };
+      }
+
+      // Experimental optical input. Only windowed color averages survive a frame.
+      // A color projection inspired by POS is screened for a stable periodic peak.
+      // These conservative engineering thresholds have no clinical interpretation.
+      function pulseWindow(rows) {
+        const n = rows.length,
+          t0 = rows[0]?.[0],
+          span = rows[n - 1]?.[0] - t0;
+        if (n < 80 || span < 9.8) return null;
+        const mean = [0, 0, 0];
+        let jump = 0;
+        for (let i = 0; i < n; i++) {
+          if (i && rows[i][0] - rows[i - 1][0] > 0.3) return null;
+          for (let j = 0; j < 3; j++) {
+            const a = rows[i][j + 1];
+            if (a < 12 || a > 249 || !Number.isFinite(a)) return null;
+            mean[j] += a / n;
+            if (i) jump = Math.max(jump, Math.abs(a - rows[i - 1][j + 1]) / a);
+          }
+        }
+        if (jump > 0.075) return null;
+        const x = [],
+          y = [],
+          times = [];
+        let xx = 0,
+          yy = 0,
+          light = 0;
+        for (const [t, red, green, blue] of rows) {
+          const R = red / mean[0],
+            G = green / mean[1],
+            B = blue / mean[2];
+          const a = G - B,
+            b = G + B - 2 * R;
+          times.push(t - t0);
+          x.push(a);
+          y.push(b);
+          xx += a * a;
+          yy += b * b;
+          light += ((R + G + B) / 3 - 1) ** 2;
+        }
+        if (light / n > 0.0016 || yy + xx < 1e-8) return null;
+        const alpha = clamp(Math.sqrt(xx / (yy + 1e-10)), 0.25, 4);
+        const s = x.map((a, i) => a + alpha * y[i]);
+        let st = 0,
+          tt = 0,
+          energy = 0;
+        for (let i = 0; i < n; i++) {
+          const t = times[i] - span / 2;
+          st += s[i] * t;
+          tt += t * t;
+        }
+        for (let i = 0; i < n; i++) {
+          s[i] -= (st / tt) * (times[i] - span / 2);
+          energy += s[i] * s[i];
+          s[i] *= 0.5 - 0.5 * Math.cos((2 * Math.PI * times[i]) / span);
+        }
+        const rms = Math.sqrt(energy / n);
+        if (rms < 0.00035 || rms > 0.048) return null;
+        const power = [];
+        let best = 0,
+          rate = 0;
+        for (let b = 44; b <= 156; b += 1) {
+          let sin = 0,
+            cos = 0;
+          for (let i = 0; i < n; i++) {
+            const phase = (times[i] * b * Math.PI) / 30;
+            sin += s[i] * Math.sin(phase);
+            cos += s[i] * Math.cos(phase);
+          }
+          const p = sin * sin + cos * cos;
+          power.push([b, p]);
+          if (p > best) {
+            best = p;
+            rate = b;
+          }
+        }
+        const other = Math.max(...power.map(([b, p]) => (Math.abs(b - rate) > 10 ? p : 0)));
+        if (rate < 48 || rate > 150 || best < other * 2.35 || best / (energy * n) < 0.041) return null;
+        return rate;
+      }
+      const video = $('preview'),
+        patch = document.createElement('canvas');
+      patch.width = 32;
+      patch.height = 20;
+      const pixels = patch.getContext('2d', { willReadFrequently: true });
+      let camera = null,
+        requesting = false,
+        generation = 0,
+        camTimeout = 0,
+        camTimer = 0;
+      let samples = [],
+        accepted = [],
+        reference = null,
+        drive = 0,
+        trust = false,
+        lastSeen = 0,
+        lastEstimate = 0,
+        lastVideo = -1,
+        frameHandle = 0;
+      function message(txt = '') {
+        $('notice').textContent = txt;
+        $('notice').hidden = !txt;
+      }
+      function status(txt) {
+        if ($('signal').textContent !== txt) $('signal').textContent = txt;
+      }
+      function resetQuality(resetBase = true) {
+        samples.length = 0;
+        accepted.length = 0;
+        drive = 0;
+        trust = false;
+        lastEstimate = 0;
+        if (resetBase) reference = null;
+      }
+      function camUI() {
+        const active = !!camera || requesting;
+        $('connect').textContent = requesting
+          ? 'Cancel camera request'
+          : camera
+            ? 'Turn camera off'
+            : 'Enable camera';
+        $('connect').classList.toggle('danger', active);
+        $('view').hidden = !camera;
+        $('camHelp').textContent = active
+          ? 'Center bare forehead in the box. Hold still in even light for 15–20 s. No bystanders.'
+          : 'Opt in to estimate a pulse trend from forehead color. No face recognition, recording or upload.';
+        floatButton();
+      }
+      function releaseCamera(note = 'Camera off') {
+        ++generation;
+        requesting = false;
+        clearInterval(camTimer);
+        clearTimeout(camTimeout);
+        if (frameHandle && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameHandle);
+        frameHandle = 0;
+        const old = camera;
+        camera = null;
+        if (old) old.getTracks().forEach((tr) => tr.stop());
+        video.pause();
+        video.srcObject = null;
+        pixels.clearRect(0, 0, 32, 20);
+        resetQuality();
+        lastSeen = 0;
+        lastVideo = -1;
+        status(note);
+        camUI();
+      }
+      function sampleFrame() {
+        if (!camera || video.readyState < 2 || !video.videoWidth) return;
+        const t = performance.now() / 1000;
+        if (t - lastSeen < 0.045) return;
+        const w = video.videoWidth,
+          h = video.videoHeight;
+        if (lastSeen && t - lastSeen > 0.32) resetQuality(false);
+        lastSeen = t;
+        try {
+          pixels.drawImage(video, w * 0.36, h * 0.34, w * 0.28, h * 0.18, 0, 0, 32, 20);
+          const p = pixels.getImageData(0, 0, 32, 20).data;
+          pixels.clearRect(0, 0, 32, 20);
+          let r = 0,
+            g = 0,
+            b = 0;
+          for (let j = 0; j < p.length; j += 4) {
+            r += p[j];
+            g += p[j + 1];
+            b += p[j + 2];
+          }
+          p.fill(0);
+          r /= 640;
+          g /= 640;
+          b /= 640;
+          const prev = samples[samples.length - 1];
+          if (Math.min(r, g, b) < 12 || Math.max(r, g, b) > 249 || (prev && Math.abs(prev[2] - g) > g * 0.085)) {
+            resetQuality(false);
+            status('Light or motion changed · steady pace');
+            return;
+          }
+          samples.push([t, r, g, b]);
+          while (samples.length && t - samples[0][0] > 10.5) samples.shift();
+          if (t - lastEstimate < 0.93) return;
+          lastEstimate = t;
+          if (t - samples[0][0] < 9.8) {
+            status('Gathering signal · steady pace');
+            return;
+          }
+          const bpm = pulseWindow(samples);
+          if (!bpm) {
+            drive = 0;
+            trust = false;
+            accepted.length = 0;
+            status('Unclear signal · steady pace');
+            return;
+          }
+          if (accepted.length && Math.abs(bpm - accepted.at(-1)) > 14) accepted.length = 0;
+          accepted.push(bpm);
+          if (accepted.length > 4) accepted.shift();
+          if (accepted.length < 3 || Math.max(...accepted) - Math.min(...accepted) > 8) {
+            drive = 0;
+            trust = false;
+            status('Checking consistency · steady pace');
+            return;
+          }
+          const rate = accepted.reduce((a, b) => a + b, 0) / accepted.length;
+          if (reference === null) reference = rate;
+          drive = clamp((rate - reference) / 16, -1, 1);
+          trust = true;
+          status(
+            'Rhythm detected · ' +
+              (drive > 0.09 ? 'rising trend' : drive < -0.09 ? 'falling trend' : 'near baseline'),
+          );
+        } catch {
+          releaseCamera('Cannot read frames · steady pace');
+        }
+      }
+      function trackFrames(token) {
+        if (token !== generation || !camera) return;
+        sampleFrame();
+        if (token === generation && camera)
+          frameHandle = video.requestVideoFrameCallback(() => trackFrames(token));
+      }
+      async function enableCamera() {
+        if (requesting || camera) {
+          releaseCamera(job ? 'Camera off · steady pace' : 'Camera off');
+          return;
+        }
+        message();
+        if (!isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+          status('Camera unavailable · use Manual');
+          message('Open this file in a secure browser or on localhost. Manual and Demo need no camera.');
+          return;
+        }
+        const token = ++generation;
+        requesting = true;
+        camUI();
+        status('Waiting for your permission');
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+              facingMode: { ideal: 'user' },
+              width: { ideal: 480 },
+              height: { ideal: 360 },
+              frameRate: { ideal: 24 },
+            },
+          });
+          if (token !== generation || mode !== 'camera' || document.hidden) {
+            stream.getTracks().forEach((tr) => tr.stop());
+            return;
+          }
+          requesting = false;
+          camera = stream;
+          resetQuality();
+          camUI();
+          const track = stream.getVideoTracks()[0];
+          if (!track || track.readyState === 'ended') throw Error('No active camera');
+          const lost = () => {
+            if (token === generation) releaseCamera('Disconnected · steady pace');
+          };
+          track.addEventListener('ended', lost);
+          track.addEventListener('mute', () => {
+            if (token === generation) {
+              resetQuality(false);
+              status('No frames · steady pace');
+            }
+          });
+          video.srcObject = stream;
+          video.muted = true;
+          status('Starting camera · steady pace');
+          camTimeout = setTimeout(() => {
+            if (token === generation && !job) releaseCamera('Preview timed out · camera off');
+          }, 60000);
+          await video.play();
+          if (token !== generation) return;
+          $('view').style.aspectRatio = video.videoWidth + ' / ' + video.videoHeight;
+          $('view').style.maxWidth = (165 * video.videoWidth) / video.videoHeight + 'px';
+          const hasFrameCallback = typeof video.requestVideoFrameCallback === 'function';
+          if (hasFrameCallback) trackFrames(token);
+          let started = performance.now() / 1000;
+          camTimer = setInterval(() => {
+            if (token !== generation) return;
+            if (track.readyState === 'ended') {
+              lost();
+              return;
+            }
+            if (!hasFrameCallback && !track.muted && video.currentTime !== lastVideo) {
+              lastVideo = video.currentTime;
+              sampleFrame();
+            }
+            if (performance.now() / 1000 - (lastSeen || started) > 0.65 || track.muted) {
+              resetQuality(false);
+              status('No fresh frames · steady pace');
+            }
+          }, 75);
+        } catch (err) {
+          if (token !== generation) return;
+          releaseCamera(
+            err.name === 'NotAllowedError' ? 'Permission denied · camera off' : 'Camera unavailable · steady pace',
+          );
+          message('No camera input. Select Manual to guide the music yourself, or listen at a steady pace.');
+        }
+      }
+      $('connect').onclick = enableCamera;
+
+      // Session state stays in this document. A take contains the musical controls,
+      // never frames, estimated pulse rates or samples from a device.
+      let muted = false,
+        transportVisible = true;
+      const slider = (id) => Number($(id).value) / 100;
+      function volume() {
+        return muted ? 0 : slider('volume');
+      }
+      function rangeStyle(id) {
+        $(id).style.setProperty('--pos', $(id).value + '%');
+      }
+      function refreshVolume() {
+        rangeStyle('volume');
+        $('loud').textContent = Math.round(volume() * 100) + '%';
+        const quiet = muted || slider('volume') === 0;
+        $('mute').title = quiet ? 'Unmute' : 'Mute';
+        $('mute').setAttribute('aria-label', $('mute').title);
+        $('mute').innerHTML = icon(quiet ? 'muted' : 'volume');
+        if (job?.engine) {
+          const gain = job.engine.master.gain,
+            t = job.ctx.currentTime;
+          gain.cancelScheduledValues(t);
+          gain.setTargetAtTime(volume() * 0.53, t, 0.02);
+        }
+      }
+      $('volume').oninput = () => {
+        muted = false;
+        refreshVolume();
+      };
+      $('mute').onclick = () => {
+        if (!slider('volume')) {
+          $('volume').value = 15;
+          muted = false;
+        } else muted = !muted;
+        refreshVolume();
+      };
+      function showRanges() {
+        rangeStyle('energy');
+        rangeStyle('response');
+        $('level').textContent = $('energy').value + '%';
+        $('amount').textContent = $('response').value + '%';
+      }
+      $('energy').oninput = showRanges;
+      $('response').oninput = showRanges;
+      function desired(t) {
+        const e =
+          mode === 'camera'
+            ? trust
+              ? drive
+              : 0
+            : mode === 'demo'
+              ? 0.84 * Math.sin(t * 0.53) + 0.15 * Math.sin(t * 0.93)
+              : slider('energy') * 2 - 1;
+        return e * slider('response');
+      }
+      function floatButton() {
+        const relevant = job || requesting || camera;
+        $('guideStop').hidden = !relevant;
+        $('quickStop').hidden = transportVisible || !relevant;
+        $('quickStop').textContent = job ? 'Stop' : 'Camera off';
+      }
+      new IntersectionObserver(
+        (entries) => {
+          transportVisible = entries[0].intersectionRatio > 0.52;
+          floatButton();
+        },
+        { threshold: [0, 0.52] },
+      ).observe($('play'));
+      const lengthOf = () => (mode === 'replay' ? take?.duration || 0 : seconds);
+      function setDisplay() {
+        const replay = mode === 'replay',
+          locked = !!job || replay;
+        const i = replay && take ? take.sound : sound;
+        $('number').textContent = 'Sound 0' + (i + 1) + ' / 03';
+        $('trackName').textContent = colors[i][0];
+        $('description').textContent = colors[i][1];
+        $('earlier').disabled = $('later').disabled = locked;
+        $('camPanel').hidden = mode !== 'camera';
+        $('energyBox').hidden = mode !== 'manual';
+        $('responseBox').hidden = replay;
+        $('play').disabled = replay && !take;
+        $('play').innerHTML = job ? icon('stop') + '<span>Stop</span>' : icon('play') + '<span>Play</span>';
+        document.body.classList.toggle('running', !!job);
+        $('duration').textContent = clock(lengthOf());
+        $('state').textContent = job
+          ? names[mode] + ' · Playing'
+          : replay
+            ? take
+              ? 'Replay ready'
+              : 'No replay yet'
+            : 'Ready to play';
+        $('explain').textContent = {
+          manual: 'Move the energy slider to shape the music. No sensor needed.',
+          camera:
+            'A rising trend makes the music quicker and brighter. Without a clear signal, the pace stays steady.',
+          demo: 'Synthetic demo. A slow artificial wave changes the music. No camera or body data.',
+          replay: take
+            ? 'Recreate the ' +
+              names[take.mode].toLowerCase() +
+              ' session from its saved musical changes. No live input.'
+            : 'Play another input for at least 2 seconds, then stop. Its musical changes will be available here.',
+        }[mode];
+        $('timeDetail').textContent = replay
+          ? take
+            ? clock(take.duration) + ' · saved length'
+            : 'No take yet'
+          : job
+            ? 'Set before play'
+            : '';
+        document.querySelector('.length').hidden = replay;
+        all('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+        all('[data-sec]').forEach((b) => {
+          b.disabled = locked;
+          b.setAttribute('aria-pressed', String(seconds === Number(b.dataset.sec)));
+        });
+        $('again').disabled = !!job || replay;
+        floatButton();
+        drawSky();
+      }
+      function resetClock() {
+        $('elapsed').textContent = '0:00';
+        $('elapsedBar').style.width = '0%';
+        $('pace').textContent = '64 BPM';
+      }
+      function selectMode(next) {
+        if (next === mode) return;
+        if (pending && next === 'replay') doneRating();
+        if (job) endSession();
+        if (camera || requesting) releaseCamera();
+        mode = next;
+        message();
+        resetClock();
+        setDisplay();
+      }
+      all('[data-mode]').forEach((b) => (b.onclick = () => selectMode(b.dataset.mode)));
+      all('[data-sec]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            seconds = Number(b.dataset.sec);
+            resetClock();
+            setDisplay();
+          }),
+      );
+      function changeSound(n) {
+        if (job || mode === 'replay') return;
+        sound = (sound + colors.length + n) % colors.length;
+        resetClock();
+        setDisplay();
+      }
+      $('earlier').onclick = () => changeSound(-1);
+      $('later').onclick = () => changeSound(1);
+
+      // Rating and comparison. An unanswered rating is null, never zero.
+      function ratingUI() {
+        const score = pending ? pending.after : before;
+        $('scale').hidden = !!job;
+        $('afterTools').hidden = !pending;
+        $('when').textContent = job ? 'While listening' : pending ? 'After listening' : 'Before listening';
+        $('optional').textContent = job ? 'Esc to stop' : 'Optional';
+        $('question').textContent = job
+          ? (job.before === null ? '' : 'Before · ' + job.before + '/10. ') +
+            'Stop anytime, then check in again. Switching input ends this listen.'
+          : 'How calm do you feel right now?';
+        $('finish').textContent = score === null ? 'Skip rating' : 'Done';
+        $('saved').textContent = score === null ? '' : score + '/10 · kept in this tab';
+        all('#scores button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === score)));
+      }
+      for (let i = 0; i <= 10; i++) {
+        const b = document.createElement('button');
+        b.textContent = i;
+        b.setAttribute('aria-label', i + ' out of 10 calm');
+        b.onclick = () => {
+          if (job) return;
+          if (pending) pending.after = pending.after === i ? null : i;
+          else before = before === i ? null : i;
+          ratingUI();
+          historyUI();
+        };
+        $('scores').append(b);
+      }
+      function doneRating() {
+        pending = null;
+        ratingUI();
+      }
+      $('finish').onclick = doneRating;
+      const signed = (n) => (n > 0 ? '+' + n : String(n));
+      const change = (r) => (r && r.before !== null && r.after !== null ? r.after - r.before : null);
+      function scoreText(r) {
+        const diff = change(r);
+        return (
+          'Calm ' +
+          (r.before ?? '—') +
+          ' → ' +
+          (r.after ?? '—') +
+          ' / 10' +
+          (diff === null ? '' : ' · change ' + signed(diff))
+        );
+      }
+      function historyUI() {
+        $('history').hidden = !take;
+        if (!take) return;
+        $('source').textContent = names[take.mode] + ' · ' + colors[take.sound][0] + ' · ' + clock(take.duration);
+        $('firstScore').textContent = scoreText(take);
+        $('secondScore').textContent = repeat
+          ? scoreText(repeat) + ' · ' + clock(repeat.duration)
+          : 'Try the same musical changes again, with no live input.';
+        const pair = change(take) !== null && change(repeat) !== null;
+        const matched = repeat && repeat.complete;
+        $('difference').textContent =
+          repeat && !matched
+            ? 'Replay ended early. Different lengths make this pair hard to compare.'
+            : pair
+              ? 'Original change minus replay change: ' +
+                signed(change(take) - change(repeat)) +
+                ' calm points. Positive favors the original.'
+              : 'Rate before and after each listen for a comparison. A dash means no rating.';
+        let qualifier =
+          take.mode === 'camera'
+            ? 'Rhythm detected during ' + Math.round(100 * take.usable) + '% of the original. '
+            : take.mode === 'demo'
+              ? 'The original followed a synthetic wave. '
+              : 'The original used manual control. ';
+        $('limits').textContent =
+          qualifier +
+          'Order, expectation and familiarity can affect ratings. This is a personal comparison, not evidence of a health effect.';
+      }
+      $('again').onclick = () => {
+        doneRating();
+        selectMode('replay');
+        $('play').focus();
+      };
+
+      const dt = 0.1;
+      function fillQueue(s) {
+        const t = s.ctx.currentTime;
+        if (s.index * dt + s.start < t - 0.4) {
+          endSession('Playback paused too long. Stopped to avoid a burst of sound.');
+          return;
+        }
+        while (s.index * dt < s.duration - 1e-6 && s.start + s.index * dt < t + 0.18) {
+          const offset = s.index * dt;
+          if (s.mode === 'replay') s.control = take.steps[s.index] ?? 0;
+          else {
+            const target = desired(offset);
+            s.control += clamp((target - s.control) * 0.105, -0.072, 0.072);
+            if (s.mode === 'camera' && trust) s.usable++;
+          }
+          s.steps.push(s.control);
+          s.engine.step(s.start + offset, s.start + Math.min(offset + dt, s.duration), s.control);
+          s.index++;
+        }
+      }
+      function advance(s) {
+        if (s !== job) return;
+        const elapsed = Math.max(0, s.ctx.currentTime - s.start);
+        if (elapsed >= s.duration) {
+          endSession('', true);
+          return;
+        }
+        fillQueue(s);
+        if (s !== job) return;
+        const v = s.steps[Math.floor(elapsed / dt)] || 0;
+        $('pace').textContent = Math.round(64 + 12 * v) + ' BPM';
+        $('elapsed').textContent = clock(elapsed);
+        $('elapsedBar').style.width = (elapsed / s.duration) * 100 + '%';
+        if (moving && elapsed - s.lastDraw > 0.08) {
+          waterPhase += 0.065 + 0.026 * v;
+          drawWater();
+          s.lastDraw = elapsed;
+        }
+      }
+      async function startSession() {
+        if (job || (mode === 'replay' && !take)) return;
+        if (pending) doneRating();
+        message();
+        resetClock();
+        let ctx;
+        try {
+          const Context = window.AudioContext || window.webkitAudioContext;
+          ctx = new Context();
+          const s = {
+            mode,
+            ctx,
+            before,
+            steps: [],
+            duration: lengthOf(),
+            sound: mode === 'replay' ? take.sound : sound,
+            control: 0,
+            index: 0,
+            usable: 0,
+            start: null,
+            lastDraw: -1,
+            engine: null,
+          };
+          job = s;
+          setDisplay();
+          ratingUI();
+          await ctx.resume();
+          if (job !== s) return;
+          if (ctx.state !== 'running') throw Error('Audio not running');
+          s.start = ctx.currentTime + 0.07;
+          s.engine = makeInstrument(ctx, s.sound, s.start, volume());
+          if (s.duration >= 10 && (mode !== 'replay' || take.finished)) {
+            const fade = s.engine.fade.gain;
+            fade.setValueAtTime(1, s.start + s.duration - 1.6);
+            fade.linearRampToValueAtTime(0, s.start + s.duration);
+          }
+          advance(s);
+          s.timer = setInterval(() => {
+            try {
+              advance(s);
+            } catch {
+              if (job === s) endSession('Playback could not continue.');
+            }
+          }, 40);
+          ctx.onstatechange = () => {
+            if (job === s && ctx.state !== 'running') endSession('Audio interrupted. Press Play when ready.');
+          };
+        } catch {
+          if (ctx && job?.ctx !== ctx) return;
+          endSession('Audio unavailable. Open this file directly in a current browser and press Play.');
+        }
+      }
+      function closeAudio(s, urgent = false) {
+        clearInterval(s.timer);
+        s.ctx.onstatechange = null;
+        const close = () => {
+          if (s.ctx.state !== 'closed') s.ctx.close().catch(() => {});
+        };
+        if (!s.engine || urgent || s.ctx.state !== 'running') {
+          close();
+          return;
+        }
+        const t = s.ctx.currentTime,
+          amp = s.engine.master.gain;
+        amp.cancelScheduledValues(t);
+        amp.setTargetAtTime(0, t, 0.012);
+        setTimeout(close, 90);
+      }
+      function endSession(note = '', finished = false, urgent = false, discard = false) {
+        const s = job;
+        job = null;
+        releaseCamera();
+        message(note);
+        if (s) {
+          const played = finished
+            ? s.duration
+            : s.start === null
+              ? 0
+              : clamp(s.ctx.currentTime - s.start, 0, s.duration);
+          closeAudio(s, urgent);
+          const n = Math.min(s.steps.length, Math.floor(played / dt + 1e-5));
+          const duration = finished ? s.duration : Math.round(n * dt * 10) / 10;
+          if (!discard && s.start !== null) {
+            if (s.mode === 'replay') {
+              repeat = { before: s.before, after: null, duration, complete: finished };
+              pending = repeat;
+            } else if (duration >= 2) {
+              take = {
+                mode: s.mode,
+                sound: s.sound,
+                finished,
+                before: s.before,
+                after: null,
+                steps: s.steps.slice(0, n),
+                duration,
+                usable: Math.min(1, s.usable / Math.max(1, s.index)),
+              };
+              pending = take;
+              repeat = null;
+            } else if (!note) message('Stopped. Play for 2 seconds or longer to keep a replay.');
+            before = null;
+          }
+          $('elapsed').textContent = clock(played);
+          $('elapsedBar').style.width = (100 * played) / s.duration + '%';
+        }
+        setDisplay();
+        $('pace').textContent = '64 BPM';
+        if (s) $('state').textContent = (finished ? 'Complete' : 'Stopped') + (pending ? ' · Rate below' : '');
+        ratingUI();
+        historyUI();
+      }
+      $('play').onclick = () => (job ? endSession() : startSession());
+      $('quickStop').onclick = () => endSession();
+      $('guideStop').onclick = () => {
+        endSession();
+        $('guide').close();
+      };
+      $('clear').onclick = () => {
+        endSession('', false, true, true);
+        take = repeat = pending = before = null;
+        mode = 'manual';
+        sound = 0;
+        seconds = 180;
+        $('energy').value = 50;
+        $('response').value = 45;
+        $('source').textContent = 'Original';
+        for (const id of ['firstScore', 'secondScore', 'difference', 'limits']) $(id).textContent = '';
+        refreshVolume();
+        showRanges();
+        resetClock();
+        setDisplay();
+        ratingUI();
+        historyUI();
+        $('state').textContent = 'Session cleared';
+      };
+      $('help').onclick = () => $('guide').showModal();
+      $('close').onclick = $('got').onclick = () => $('guide').close();
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (job || camera || requesting)) {
+          endSession();
+          if ($('guide').open) $('guide').close();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && (job || camera || requesting))
+          endSession('Stopped when the page was hidden.', false, true);
+      });
+      window.addEventListener('pagehide', () => {
+        $('clear').click();
+      });
+      setDisplay();
+      ratingUI();
+      showRanges();
+      refreshVolume();
+    </script>
+  </body>
+</html>
